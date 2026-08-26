@@ -1,17 +1,21 @@
 # background-job-patterns
 
-A [Claude Skill](https://docs.claude.com/en/docs/claude-code/skills) documenting the 14 patterns that show up in every background job / async queue system, regardless of language or backend — Sidekiq, BullMQ, Asynq, River, Faktory, JobRunr, Quartz, Laravel Queue, Symfony Messenger, or a custom queue.
+A Claude Skill covering the patterns that repeat across every background job / async queue system — Sidekiq, BullMQ, Asynq, River, Faktory, JobRunr, Quartz, Laravel Queue, Symfony Messenger — regardless of language or backend.
 
-Every queue system solves the same core problem: **deliver work at least once to a worker that might crash, hang, or run twice.** The same failure modes repeat across ecosystems because the constraint is universal, not because anyone copied anyone. This skill separates the pattern (the reusable unit) from any one library's implementation.
+> Every queue system solves the same problem: deliver work at least once to a worker that might crash, hang, or run twice. The pattern is the reusable unit, not any one library's implementation.
 
-## What's inside
+## Installation
 
-- **`SKILL.md`** — entry point: overview, when to use, a quick-reference table, and a symptom-based diagnosis flow (e.g. "job stuck active/busy forever?" → check pattern 2)
-- **`references/patterns.md`** — all 14 patterns in full: core principle, when to use, a ❌ before / ✅ after code example in generic pseudocode, and common mistakes
+1. **npx skills** (recommended): `npx skills add gabrielras/background-job-patterns`
+2. **Manual**: clone this repo and copy into `~/.claude/skills/background-job-patterns`
+3. **Local dev**: `claude --plugin-dir ./background-job-patterns`
 
-Sources include Stripe's idempotency keys writeup, AWS SQS's official documentation (visibility timeout, dead-letter queues), Marc Brooker's canonical AWS post on backoff and jitter, Mike Perham (creator of Sidekiq and Faktory), Brandur Leach (creator of River), *Enterprise Integration Patterns* (Hohpe & Woolf), and Michael Nygard's *Release It!*.
+## What's Inside
 
-## Patterns covered
+- `SKILL.md` — overview, quick-reference table, symptom-based diagnosis flow
+- `references/patterns.md` — all 14 patterns in full: core principle, when to use, before/after pseudocode, common mistakes
+
+## 14 Patterns
 
 1. At-Least-Once + Idempotency
 2. Visibility Timeout / Lease
@@ -28,26 +32,13 @@ Sources include Stripe's idempotency keys writeup, AWS SQS's official documentat
 13. Competing Consumers
 14. Circuit Breaker
 
-## Installing
+## Sources
 
-**Manual (Claude Code):**
+Stripe (idempotency keys) · AWS SQS docs (visibility timeout, dead-letter queues) · Marc Brooker / AWS Architecture Blog (backoff and jitter) · Mike Perham (Sidekiq, Faktory) · Brandur Leach (River) · *Enterprise Integration Patterns* (Hohpe & Woolf) · Michael Nygard, *Release It!*
 
-```bash
-git clone https://github.com/<your-username>/background-job-patterns.git
-cp -r background-job-patterns ~/.claude/skills/background-job-patterns
-```
+## Design Principle
 
-**Via the [skills CLI](https://skills.sh/):**
-
-```bash
-npx skills add <your-username>/background-job-patterns
-```
-
-## What this skill does — and doesn't — do
-
-This skill surfaces the *relevant pattern* for a given symptom or piece of code. It does not replace actually reading the code: applying a pattern correctly still requires real review — checking call sites, tracing a call chain, confirming what a related class actually does. Think of it as a checklist that tells you which question to ask next, not an automated bug finder.
-
-It was validated by reviewing several real-world Sidekiq jobs in a production Rails codebase (details anonymized, no proprietary code included here). That pass found genuine, confirmed issues — including one shipping bug caught only by cross-referencing real call sites against the code, which the pattern checklist prompted but didn't find by itself — and one gap in the pattern catalog itself (pattern 14, Circuit Breaker, added as a direct result).
+The pattern is what transfers across stacks — not the implementation. This skill points at the relevant pattern for a given symptom; applying it still requires reading the actual code.
 
 ## License
 
